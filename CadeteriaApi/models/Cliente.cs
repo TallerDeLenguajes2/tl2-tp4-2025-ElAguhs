@@ -1,65 +1,28 @@
 using System;
-
+using System.Collections.Generic;
+using System.Linq;
 
 namespace CadeteriaApp
 {
     public class Cliente
     {
+        // Propiedades públicas
+        public string Nombre { get; set; }
+        public string Direccion { get; set; }
+        public string Telefono { get; set; }
+        public string DatosReferenciaDireccion { get; set; }
 
-        private string nombre;
-        private string direccion;
-        private string telefono;
-        private string datosReferenciaDireccion;
+        // --- ¡ESTE ES EL ARREGLO! ---
+        // Constructor vacío para el Deserializador JSON
+        public Cliente() {}
 
-
-
+        // Constructor que usamos en la lógica
         public Cliente(string nombre, string direccion, string telefono, string datosReferenciaDireccion)
         {
-            this.nombre = nombre;
-            this.direccion = direccion;
-            this.telefono = telefono;
-            this.datosReferenciaDireccion = datosReferenciaDireccion;
-        }
-
-
-
-        public string GetNombre()
-        {
-            return nombre;
-        }
-        public void SetNombre(string nuevoNombre)
-        {
-            nombre = nuevoNombre;
-        }
-
-
-        public string GetDireccion()
-        {
-            return direccion;
-        }
-        public void SetDireccion(string nuevaDireccion)
-        {
-            direccion = nuevaDireccion;
-        }
-
-
-        public string GetTelefono()
-        {
-            return telefono;
-        }
-        public void SetTelefono(string nuevoTelefono)
-        {
-            telefono = nuevoTelefono;
-        }
-
-
-        public string GetDatosReferenciaDireccion()
-        {
-            return datosReferenciaDireccion;
-        }
-        public void SetDatosReferenciaDireccion(string nuevosDatos)
-        {
-            datosReferenciaDireccion = nuevosDatos;
+            this.Nombre = nombre;
+            this.Direccion = direccion;
+            this.Telefono = telefono;
+            this.DatosReferenciaDireccion = datosReferenciaDireccion;
         }
     }
 }

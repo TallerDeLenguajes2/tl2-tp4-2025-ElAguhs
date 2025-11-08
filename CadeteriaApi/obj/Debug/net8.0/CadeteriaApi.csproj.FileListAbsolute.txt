@@ -32,3 +32,4 @@ C:\Users\rodri\OneDrive\Escritorio\tps-taller de lenguajes 2\Tp4\tl2-tp4-2025-El
 C:\Users\rodri\OneDrive\Escritorio\tps-taller de lenguajes 2\Tp4\tl2-tp4-2025-ElAguhs\CadeteriaApi\obj\Debug\net8.0\CadeteriaApi.pdb
 C:\Users\rodri\OneDrive\Escritorio\tps-taller de lenguajes 2\Tp4\tl2-tp4-2025-ElAguhs\CadeteriaApi\obj\Debug\net8.0\CadeteriaApi.genruntimeconfig.cache
 C:\Users\rodri\OneDrive\Escritorio\tps-taller de lenguajes 2\Tp4\tl2-tp4-2025-ElAguhs\CadeteriaApi\obj\Debug\net8.0\ref\CadeteriaApi.dll
+C:\Users\rodri\OneDrive\Escritorio\tps-taller de lenguajes 2\Tp4\tl2-tp4-2025-ElAguhs\CadeteriaApi\bin\Debug\net8.0\Pedidos.Json

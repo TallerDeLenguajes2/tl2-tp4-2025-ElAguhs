@@ -1,0 +1,14 @@
+[
+  {
+    "Nro": 1,
+    "Observacion": "Pedido de prueba - Swagger",
+    "Cliente": {
+      "Nombre": "Juan Perez",
+      "Direccion": "Av. Aconquija 123",
+      "Telefono": "381123456",
+      "DatosReferenciaDireccion": "Puerta verde"
+    },
+    "Estado": 1,
+    "CadeteAsignado": null
+  }
+]

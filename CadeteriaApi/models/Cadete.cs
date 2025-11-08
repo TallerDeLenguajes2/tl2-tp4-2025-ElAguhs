@@ -1,32 +1,57 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace CadeteriaApp
 {
     public class Cadete
     {
-        private int id;
-        private string nombre;
-        private string direccion;
-        private string telefono;
+        // Propiedades públicas
+        public int Id { get; set; }
+        public string Nombre { get; set; }
+        public string Direccion { get; set; }
+        public string Telefono { get; set; }
+        public List<Pedido> Pedidos { get; set; }
 
+        // --- ¡ESTE ES EL ARREGLO! ---
+        // Constructor vacío para el Deserializador JSON
+        public Cadete() {}
+
+        // Constructor que usamos en la lógica
         public Cadete(int id, string nombre, string direccion, string telefono)
         {
-            this.id = id;
-            this.nombre = nombre;
-            this.direccion = direccion;
-            this.telefono = telefono;
+            this.Id = id;
+            this.Nombre = nombre;
+            this.Direccion = direccion;
+            this.Telefono = telefono;
+            this.Pedidos = new List<Pedido>();
         }
 
-        public int GetId() => id;
-        public void SetId(int nuevoId) => id = nuevoId;
+        // Métodos
+        public void AsignarPedido(Pedido pedido)
+        {
+            if (this.Pedidos != null)
+            {
+                this.Pedidos.Add(pedido);
+            }
+        }
 
-        public string GetNombre() => nombre;
-        public void SetNombre(string nuevoNombre) => nombre = nuevoNombre;
+        public int GetCantPedidosEntregados()
+        {
+            if (this.Pedidos != null)
+            {
+                return this.Pedidos.Count(p => p.Estado == EstadoPedido.Entregado); 
+            }
+            return 0;
+        }
 
-        public string GetDireccion() => direccion;
-        public void SetDireccion(string nuevaDireccion) => direccion = nuevaDireccion;
-
-        public string GetTelefono() => telefono;
-        public void SetTelefono(string nuevoTelefono) => telefono = nuevoTelefono;
+        public decimal GetTotalPedidosEntregados()
+        {
+            if (this.Pedidos != null)
+            {
+                return this.Pedidos.Sum(p => p.GetMonto()); 
+            }
+            return 0;
+        }
     }
 }

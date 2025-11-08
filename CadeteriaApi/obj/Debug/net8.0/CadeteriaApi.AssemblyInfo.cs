@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CadeteriaApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7a93c007d1d3eadf5eb65beddf13c982e96c1f36")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+cbf7e847483930ea866023873cdb9b840e7157a3")]
 [assembly: System.Reflection.AssemblyProductAttribute("CadeteriaApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CadeteriaApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

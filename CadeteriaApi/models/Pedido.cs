@@ -1,79 +1,47 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace CadeteriaApp
 {
     public class Pedido
     {
-        private int nro;
-        private string obs;
-        private Cliente cliente;
-        private EstadoPedido estado;
+        // Propiedades públicas
+        public int Nro { get; set; }
+        public string Observacion { get; set; }
+        public Cliente Cliente { get; set; }
+        public EstadoPedido Estado { get; set; }
+        public Cadete? CadeteAsignado { get; set; } // Puede ser nulo
 
-        private Cadete cadeteAsignado;
+        // --- ¡ESTE ES EL ARREGLO! ---
+        // Constructor vacío para el Deserializador JSON
+        public Pedido() {}
 
+        // Constructor que usamos en la lógica
         public Pedido(int nro, Cliente cliente, string obs)
         {
-            this.nro = nro;
-            this.cliente = cliente;
-            this.obs = obs;
-            this.estado = EstadoPedido.Pendiente;
+            this.Nro = nro;
+            this.Cliente = cliente;
+            this.Observacion = obs;
+            this.Estado = EstadoPedido.Pendiente;
+            this.CadeteAsignado = null;
         }
 
-        public int GetNro() => nro;
-        public void SetNro(int nuevoNro) => nro = nuevoNro;
-
-        public string GetObs() => obs;
-        public void SetObs(string nuevaObs)
+        // Métodos
+        public void AsignarCadete(Cadete cadete)
         {
-            if (!string.IsNullOrEmpty(nuevaObs)) obs = nuevaObs;
-        }
-
-        public Cliente GetCliente() => cliente;
-
-        
-        public void SetClienteDatos(string nombre, string direccion, string telefono, string datosRef)
-        {
-            cliente = new Cliente(nombre, direccion, telefono, datosRef);
-        }
-
-        public EstadoPedido GetEstado() => estado;
-
-        public string VerDireccionCliente() => cliente != null ? cliente.GetDireccion() : "";
-        public string VerDatosCliente()
-        {
-            if (cliente == null) return "";
-            return cliente.GetNombre() + " | " + cliente.GetDireccion() + " | " + cliente.GetTelefono() + " | " + cliente.GetDatosReferenciaDireccion();
-        }
-
-        public Cadete GetCadeteAsignado() => cadeteAsignado;
-
-        
-        internal void AsignarCadete(Cadete cad)
-        {
-            cadeteAsignado = cad;
-            if (estado == EstadoPedido.Pendiente) estado = EstadoPedido.Asignado;
-        }
-
-        internal void QuitarCadete()
-        {
-            cadeteAsignado = null;
-            if (estado == EstadoPedido.Asignado) estado = EstadoPedido.Pendiente;
+            this.CadeteAsignado = cadete;
+            this.Estado = EstadoPedido.Asignado;
         }
 
         public void CambiarEstado(EstadoPedido nuevoEstado)
         {
-            bool valido = false;
+            this.Estado = nuevoEstado;
+        }
 
-            if (estado == EstadoPedido.Pendiente)
-            {
-                if (nuevoEstado == EstadoPedido.Asignado || nuevoEstado == EstadoPedido.Cancelado) valido = true;
-            }
-            else if (estado == EstadoPedido.Asignado)
-            {
-                if (nuevoEstado == EstadoPedido.Entregado || nuevoEstado == EstadoPedido.Cancelado) valido = true;
-            }
-
-            if (valido) estado = nuevoEstado;
+        public decimal GetMonto()
+        {
+            return 500; // Asumo 500
         }
     }
 }
